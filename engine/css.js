@@ -30,7 +30,14 @@ export function toCosmeticBundle(cosmeticRules) {
     };
 
     if (rule.kind === 'style') {
-      for (const entry of entries) entry.style.push({ ...compiled, style: rule.selector });
+      const steps = parseProcedural(rule.selector);
+      const selector = steps.find((step) => step.op === 'selector')?.arg;
+      const css = steps.find((step) => step.op === 'style')?.arg;
+      if (!selector || !css) {
+        problems.push({ rule, reason: 'правило #$# должно выглядеть как селектор:style(декларации)' });
+        continue;
+      }
+      for (const entry of entries) entry.style.push({ ...compiled, selector, css });
       continue;
     }
 
@@ -103,14 +110,4 @@ export function parseProcedural(selector) {
 
 function isSafeSelector(selector) {
   return !/[{}<>]/.test(selector) && selector.trim().length > 0;
-}
-
-export function cosmeticCss({ hide = [], style = [] }) {
-  const lines = [];
-  for (const entry of hide) lines.push(`${entry.selector}{display:none!important}`);
-  for (const entry of style) {
-    const match = /^([^{}]+)\{(.*)\}$/.exec(entry.style);
-    if (match) lines.push(`${entry.selector}{${match[2]}}`);
-  }
-  return lines.join('\n');
 }

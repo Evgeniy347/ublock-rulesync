@@ -1,0 +1,18 @@
+{
+  "name": "ublock-rules",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test",
+    "build": "node bin/ublk.js build",
+    "serve": "node bin/ublk.js serve",
+    "status": "node bin/ublk.js status",
+    "capture": "node bin/ublk.js capture",
+    "snap": "node bin/ublk.js snap",
+    "lint": "node bin/ublk.js lint"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}

@@ -1,1 +1,21 @@
-! Косметические правила: ## селектор, #@# отмена, #$# стиль.
+! Косметика: ## скрыть, #@# отменить, :upward/:matches-path/:style — процедурные шаги.
+! Ключ каждого правила попадает в снапшоты, поэтому тест видят и недоблок, и переблок.
+
+! --- типовые слоты на любых страницах ---
+##.ad-banner
+##.adsbygoogle
+##.native-card
+##.teaser
+##[id^="google_ads_iframe"]
+##[class$="-ad"]
+##iframe[src*="doubleclick.net"]
+##img[src*="mc.yandex.ru/watch"]
+
+! --- сложные формы: родитель, путь адреса, подмена стилей ---
+demo-ads.test##div.native-card:upward(1)
+demo-ads.test##.catalog-only-promo:matches-path(/catalog)
+demo-ads.test##.ghost-block:style(min-height: 0 !important)
+demo-ads.test##.sticky-footer:style(position: static !important; visibility: hidden)
+
+! --- точечные отмены: generic-правила не должны съедать контент ---
+demo-ads.test#@#.teaser

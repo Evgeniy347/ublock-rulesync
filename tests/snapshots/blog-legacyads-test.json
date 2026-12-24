@@ -1,0 +1,144 @@
+{
+ "site": "blog-legacyads-test",
+ "url": "https://blog.legacyads.test/how-to-choose",
+ "bundleVersion": "de697917586a",
+ "network": {
+  "blocked": [
+   {
+    "url": "https://securepubads.g.doubleclick.net/tag/js/gpt.js",
+    "via": "network.txt:6",
+    "action": "block"
+   },
+   {
+    "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+    "via": "network.txt:7",
+    "action": "block"
+   },
+   {
+    "url": "https://adsenseformat.com/click",
+    "via": "network.txt:9",
+    "action": "block"
+   },
+   {
+    "url": "https://top-fwz1.mail.ru/counter?id=555",
+    "via": "network.txt:11",
+    "action": "block"
+   },
+   {
+    "url": "https://counter.yadro.ru/hit?r=1",
+    "via": "network.txt:13",
+    "action": "block"
+   },
+   {
+    "url": "https://yandex.ru/adb-stat/count?i=7",
+    "via": "network.txt:12",
+    "action": "block"
+   },
+   {
+    "url": "https://mc.yandex.ru/watch/555",
+    "via": "network.txt:10",
+    "action": "block"
+   },
+   {
+    "url": "https://mailchimp.partner/landing?mc_cid=9f2&mc_eid=ab12",
+    "via": "network.txt:20",
+    "action": "redirect"
+   },
+   {
+    "url": "https://www.googleadservices.com/pagead/conversion/123?label=x",
+    "via": "network.txt:8",
+    "action": "block"
+   },
+   {
+    "url": "https://blog.legacyads.test/inst?igshid=abc123",
+    "via": "network.txt:19",
+    "action": "redirect"
+   },
+   {
+    "url": "https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-1",
+    "via": "network.txt:6",
+    "action": "block"
+   },
+   {
+    "url": "https://newsletter.partner/unsubscribe?mc_eid=zz9",
+    "via": "network.txt:21",
+    "action": "redirect"
+   }
+  ],
+  "allowed": [
+   {
+    "url": "https://blog.legacyads.test/style.css",
+    "via": null,
+    "action": "no-rule"
+   },
+   {
+    "url": "https://blog.legacyads.test/news?mc_cid=9f2",
+    "via": null,
+    "action": "no-rule"
+   }
+  ]
+ },
+ "cosmetic": {
+  "rules": [
+   {
+    "key": "cosmetic.txt:6",
+    "nodes": [
+     "body[1]>main[1]>article[1]>div[1]"
+    ],
+    "notHidden": []
+   },
+   {
+    "key": "cosmetic.txt:8",
+    "nodes": [
+     "body[1]>main[1]>article[1]>aside[3]"
+    ],
+    "notHidden": []
+   },
+   {
+    "key": "cosmetic.txt:9",
+    "nodes": [
+     "body[1]>main[1]>article[1]>div[2]"
+    ],
+    "notHidden": []
+   },
+   {
+    "key": "cosmetic.txt:11",
+    "nodes": [
+     "body[1]>main[1]>iframe[3]"
+    ],
+    "notHidden": []
+   }
+  ],
+  "rendered": 17,
+  "guards": {
+   "sel:h1": {
+    "count": 1,
+    "rendered": 1
+   },
+   "sel:h2": {
+    "count": 1,
+    "rendered": 1
+   },
+   "sel:main": {
+    "count": 1,
+    "rendered": 1
+   },
+   "sel:article": {
+    "count": 1,
+    "rendered": 1
+   },
+   "sel:nav a": {
+    "count": 2,
+    "rendered": 2
+   },
+   "sel:p": {
+    "count": 3,
+    "rendered": 3
+   },
+   "sel:.partner-teaser": {
+    "count": 1,
+    "rendered": 1
+   }
+  }
+ }
+}

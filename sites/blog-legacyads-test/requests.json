@@ -1,0 +1,58 @@
+[
+ {
+  "url": "https://securepubads.g.doubleclick.net/tag/js/gpt.js",
+  "type": "script"
+ },
+ {
+  "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+  "type": "script"
+ },
+ {
+  "url": "https://blog.legacyads.test/style.css",
+  "type": "stylesheet"
+ },
+ {
+  "url": "https://adsenseformat.com/click",
+  "type": "image"
+ },
+ {
+  "url": "https://top-fwz1.mail.ru/counter?id=555",
+  "type": "image"
+ },
+ {
+  "url": "https://counter.yadro.ru/hit?r=1",
+  "type": "image"
+ },
+ {
+  "url": "https://yandex.ru/adb-stat/count?i=7",
+  "type": "image"
+ },
+ {
+  "url": "https://mc.yandex.ru/watch/555",
+  "type": "image"
+ },
+ {
+  "url": "https://blog.legacyads.test/news?mc_cid=9f2",
+  "type": "document"
+ },
+ {
+  "url": "https://mailchimp.partner/landing?mc_cid=9f2&mc_eid=ab12",
+  "type": "other"
+ },
+ {
+  "url": "https://www.googleadservices.com/pagead/conversion/123?label=x",
+  "type": "image"
+ },
+ {
+  "url": "https://blog.legacyads.test/inst?igshid=abc123",
+  "type": "other"
+ },
+ {
+  "url": "https://googleads.g.doubleclick.net/pagead/ads?client=ca-pub-1",
+  "type": "sub_frame"
+ },
+ {
+  "url": "https://newsletter.partner/unsubscribe?mc_eid=zz9",
+  "type": "other"
+ }
+]

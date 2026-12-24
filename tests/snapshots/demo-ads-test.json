@@ -1,0 +1,156 @@
+{
+ "site": "demo-ads-test",
+ "url": "https://demo-ads.test/catalog?sort=price",
+ "bundleVersion": "de697917586a",
+ "network": {
+  "blocked": [
+   {
+    "url": "https://demo-ads.test/static/prebid.js",
+    "via": "network.txt:25",
+    "action": "redirect"
+   },
+   {
+    "url": "https://demo-ads.test/static/ad-platform-9.js",
+    "via": "network.txt:26",
+    "action": "block"
+   },
+   {
+    "url": "https://mc.yandex.ru/watch/12345678",
+    "via": "network.txt:10",
+    "action": "block"
+   },
+   {
+    "url": "https://googlesyndication.com/pagead/js/adsbygoogle.js",
+    "via": "network.txt:7",
+    "action": "block"
+   }
+  ],
+  "allowed": [
+   {
+    "url": "https://demo-ads.test/static/app.css",
+    "via": null,
+    "action": "no-rule"
+   },
+   {
+    "url": "https://cdn.demo-ads.test/ads-free/tracker.js",
+    "via": "network.txt:27",
+    "action": "allow"
+   },
+   {
+    "url": "https://googleadservices.dsp.example/iframe?slot=301",
+    "via": null,
+    "action": "no-rule"
+   },
+   {
+    "url": "https://demo-ads.test/api/catalog?sort=price",
+    "via": null,
+    "action": "no-rule"
+   },
+   {
+    "url": "https://demo-ads.test/static/app.css",
+    "via": null,
+    "action": "no-rule"
+   }
+  ]
+ },
+ "cosmetic": {
+  "rules": [
+   {
+    "key": "cosmetic.txt:5",
+    "nodes": [
+     "body[1]>header[0]>div[1]"
+    ],
+    "notHidden": []
+   },
+   {
+    "key": "cosmetic.txt:7",
+    "nodes": [
+     "body[1]>main[1]>div[2]>div[0]"
+    ],
+    "notHidden": []
+   },
+   {
+    "key": "cosmetic.txt:10",
+    "nodes": [
+     "body[1]>main[1]>div[3]",
+     "body[1]>aside[2]>div[2]"
+    ],
+    "notHidden": []
+   },
+   {
+    "key": "cosmetic.txt:12",
+    "nodes": [
+     "body[1]>main[1]>img[7]"
+    ],
+    "notHidden": []
+   },
+   {
+    "key": "cosmetic.txt:15",
+    "nodes": [
+     "body[1]>main[1]>div[2]"
+    ],
+    "notHidden": []
+   },
+   {
+    "key": "cosmetic.txt:16",
+    "nodes": [
+     "body[1]>main[1]>div[4]"
+    ],
+    "notHidden": []
+   },
+   {
+    "key": "cosmetic.txt:17",
+    "nodes": [
+     "body[1]>aside[2]>div[3]"
+    ],
+    "notHidden": []
+   },
+   {
+    "key": "cosmetic.txt:18",
+    "nodes": [
+     "body[1]>div[3]"
+    ],
+    "notHidden": []
+   }
+  ],
+  "rendered": 22,
+  "guards": {
+   "sel:.review-widget": {
+    "count": 1,
+    "rendered": 1
+   },
+   "sel:.teaser": {
+    "count": 1,
+    "rendered": 1
+   },
+   "sel:[data-role=price]": {
+    "count": 2,
+    "rendered": 2
+   },
+   "sel:article": {
+    "count": 2,
+    "rendered": 2
+   },
+   "sel:button[type=submit]": {
+    "count": 2,
+    "rendered": 2
+   },
+   "sel:h1": {
+    "count": 1,
+    "rendered": 1
+   },
+   "sel:h2": {
+    "count": 3,
+    "rendered": 3
+   },
+   "sel:main": {
+    "count": 1,
+    "rendered": 1
+   },
+   "sel:nav a": {
+    "count": 3,
+    "rendered": 3
+   }
+  }
+ }
+}

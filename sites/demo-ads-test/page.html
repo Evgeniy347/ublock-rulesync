@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>Демо-магазин: каталог</title>
+    <link rel="stylesheet" href="https://demo-ads.test/static/app.css" />
+    <script src="https://demo-ads.test/static/prebid.js"></script>
+    <script src="https://demo-ads.test/static/ad-platform-9.js"></script>
+    <script src="https://cdn.demo-ads.test/ads-free/tracker.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav><a href="/">Каталог</a><a href="/cart">Корзина</a><a href="/profile">Профиль</a></nav>
+      <div class="ad-banner">
+        <span class="label">Реклама</span>
+        <a href="https://advertiser.example/sale">Товар дня — скидка 90%</a>
+      </div>
+    </header>
+
+    <main>
+      <h1>Холодильники</h1>
+
+      <section class="catalog">
+        <article class="product">
+          <h2>Libertum 40</h2>
+          <span data-role="price">41 990 ₽</span>
+          <button type="submit">В корзину</button>
+        </article>
+        <article class="product">
+          <h2>Atlant XM</h2>
+          <span data-role="price">38 400 ₽</span>
+          <button type="submit">В корзину</button>
+        </article>
+      </section>
+
+      <div class="prebid-slot">
+        <div class="native-card"><span>Реклама</span><b>Кредит на технику</b></div>
+      </div>
+
+      <div class="search-ad">
+        <a href="https://search.example/ad">Купить дешевле</a>
+      </div>
+
+      <div class="catalog-only-promo"><span>Акция сезона</span><a href="https://promo.example/go">Только в каталоге</a></div>
+
+      <div class="teaser"><a href="/news">Новости недели</a></div>
+
+      <iframe class="dsp-frame" src="https://googleadservices.dsp.example/iframe?slot=301"></iframe>
+      <img class="pixel" src="https://mc.yandex.ru/watch/12345678" width="1" height="1" alt="" />
+    </main>
+
+    <aside class="sidebar">
+      <h2>Отзывы</h2>
+      <div class="review-widget">4.7 из 5</div>
+      <div class="teaser-ad"><span>Реклама</span><a href="https://teasers.example/click">Тест драйва</a></div>
+      <div class="ghost-block" style="min-height: 400px"></div>
+    </aside>
+
+    <div class="sticky-footer" style="min-height: 120px">
+      <a href="https://popunder.example/go">Скачать прайс</a>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,95 @@
+{
+ "site": "demo-ads-test__cart",
+ "url": "https://demo-ads.test/cart",
+ "bundleVersion": "de697917586a",
+ "network": {
+  "blocked": [
+   {
+    "url": "https://ads.demo-ads.test/bid?slot=cart",
+    "via": "network.txt:24",
+    "action": "block"
+   },
+   {
+    "url": "https://mc.yandex.ru/watch/99887766",
+    "via": "network.txt:10",
+    "action": "block"
+   }
+  ],
+  "allowed": [
+   {
+    "url": "https://demo-ads.test/static/app.js",
+    "via": null,
+    "action": "no-rule"
+   },
+   {
+    "url": "https://demo-ads.test/api/cart",
+    "via": null,
+    "action": "no-rule"
+   }
+  ]
+ },
+ "cosmetic": {
+  "rules": [
+   {
+    "key": "cosmetic.txt:5",
+    "nodes": [
+     "body[1]>header[0]>div[1]"
+    ],
+    "notHidden": []
+   },
+   {
+    "key": "cosmetic.txt:10",
+    "nodes": [
+     "body[1]>main[1]>div[3]"
+    ],
+    "notHidden": []
+   },
+   {
+    "key": "cosmetic.txt:12",
+    "nodes": [
+     "body[1]>main[1]>img[6]"
+    ],
+    "notHidden": []
+   }
+  ],
+  "rendered": 17,
+  "guards": {
+   "sel:h1": {
+    "count": 1,
+    "rendered": 1
+   },
+   "sel:h2": {
+    "count": 1,
+    "rendered": 1
+   },
+   "sel:main": {
+    "count": 1,
+    "rendered": 1
+   },
+   "sel:nav a": {
+    "count": 2,
+    "rendered": 2
+   },
+   "sel:[data-role=price]": {
+    "count": 1,
+    "rendered": 1
+   },
+   "sel:button[type=submit]": {
+    "count": 1,
+    "rendered": 1
+   },
+   "sel:.catalog-only-promo": {
+    "count": 1,
+    "rendered": 1
+   },
+   "sel:.teaser": {
+    "count": 1,
+    "rendered": 1
+   },
+   "sel:.review-widget": {
+    "count": 1,
+    "rendered": 1
+   }
+  }
+ }
+}

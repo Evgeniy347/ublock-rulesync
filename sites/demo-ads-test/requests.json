@@ -1,0 +1,38 @@
+[
+ {
+  "url": "https://demo-ads.test/static/app.css",
+  "type": "stylesheet"
+ },
+ {
+  "url": "https://demo-ads.test/static/prebid.js",
+  "type": "script"
+ },
+ {
+  "url": "https://demo-ads.test/static/ad-platform-9.js",
+  "type": "script"
+ },
+ {
+  "url": "https://cdn.demo-ads.test/ads-free/tracker.js",
+  "type": "script"
+ },
+ {
+  "url": "https://mc.yandex.ru/watch/12345678",
+  "type": "image"
+ },
+ {
+  "url": "https://googlesyndication.com/pagead/js/adsbygoogle.js",
+  "type": "script"
+ },
+ {
+  "url": "https://googleadservices.dsp.example/iframe?slot=301",
+  "type": "sub_frame"
+ },
+ {
+  "url": "https://demo-ads.test/api/catalog?sort=price",
+  "type": "xmlhttprequest"
+ },
+ {
+  "url": "https://demo-ads.test/static/app.css",
+  "type": "stylesheet"
+ }
+]

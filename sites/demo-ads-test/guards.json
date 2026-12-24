@@ -1,0 +1,11 @@
+[
+ "sel:.review-widget",
+ "sel:.teaser",
+ "sel:[data-role=price]",
+ "sel:article",
+ "sel:button[type=submit]",
+ "sel:h1",
+ "sel:h2",
+ "sel:main",
+ "sel:nav a"
+]

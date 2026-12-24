@@ -1,0 +1,11 @@
+[
+ "sel:h1",
+ "sel:h2",
+ "sel:main",
+ "sel:nav a",
+ "sel:[data-role=price]",
+ "sel:button[type=submit]",
+ "sel:.catalog-only-promo",
+ "sel:.teaser",
+ "sel:.review-widget"
+]

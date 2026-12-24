@@ -1,2 +1,27 @@
-! Правила сетевого уровня (declarativeNetRequest), синтаксис uBlock.
-! Примеры и матрица поддержки — docs/rules.md. Компилятор падает на неподдерживаемом синтаксисе, молча ничего не игнорирует.
+! Сетевые правила (declarativeNetRequest), синтаксис uBlock.
+! Матрица поддержки и разбор сложных правил — docs/rules.md.
+! Неподдерживаемый синтаксис валит сборку, а не игнорируется молча: npm run build.
+
+! --- рекламные сети и счётчики ---
+||doubleclick.net^
+||googlesyndication.com^
+||googleadservices.com^
+||adsenseformat.com^
+||mc.yandex.ru^$third-party
+||top-fwz1.mail.ru^$third-party
+||yandex.ru/adb-stat^
+||counter.yadro.ru^
+
+! --- заглушки вместо пустого ответа (не ломают JS-загрузчики) ---
+! Правило-$redirect нужно только там, где домен целиком не блокируется: иначе выигрыет блок.
+
+! --- параметры слежки в URL ---
+*$removeparam=igshid
+*$removeparam=mc_cid
+*$removeparam=mc_eid
+
+! --- демо-полигон sites/demo-ads-test ---
+||ads.demo-ads.test^
+||demo-ads.test/static/prebid.js$redirect=noopjs
+/$$static/ad-platform[-_.].*\.(js|png|gif)$$/$script,image
+@@||cdn.demo-ads.test/ads-free/

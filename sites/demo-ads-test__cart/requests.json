@@ -1,0 +1,18 @@
+[
+ {
+  "url": "https://demo-ads.test/static/app.js",
+  "type": "script"
+ },
+ {
+  "url": "https://ads.demo-ads.test/bid?slot=cart",
+  "type": "script"
+ },
+ {
+  "url": "https://mc.yandex.ru/watch/99887766",
+  "type": "image"
+ },
+ {
+  "url": "https://demo-ads.test/api/cart",
+  "type": "xmlhttprequest"
+ }
+]

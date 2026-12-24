@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Ublock Rulesync",
+  "version": "0.1.0",
+  "description": "Мгновенное применение правил из локального репозитория, отчёт о сработавших правилах и снапшот-проверки.",
+  "minimum_chrome_version": "121",
+  "permissions": [
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback",
+    "storage",
+    "alarms",
+    "scripting",
+    "webNavigation",
+    "tabs",
+    "unlimitedStorage"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_popup": "popup.html", "default_title": "Ublock Rulesync" },
+  "web_accessible_resources": [
+    { "resources": ["assets/*"], "matches": ["<all_urls>"] }
+  ],
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'self'" }
+}

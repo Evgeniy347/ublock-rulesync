@@ -1,4 +1,4 @@
-import { ruleMatchesUrl } from './match.js';
+import { ruleMatchesUrl } from '../shared/match.js';
 
 export const LIMITS = {
   safeDynamic: 30_000,
@@ -103,8 +103,8 @@ export function toDnrRules(networkRules) {
   return { dnr, index, problems, stats };
 }
 
-export function explainUrl(dnrRules, index, url) {
-  const matching = dnrRules.filter((rule) => ruleMatchesUrl(rule, url));
+export function explainUrl(dnrRules, index, url, context = {}) {
+  const matching = dnrRules.filter((rule) => ruleMatchesUrl(rule, url, context));
   if (!matching.length) return { url, action: 'no-rule', matching: [] };
   const winner = matching.slice().sort((a, b) => {
     if (b.priority !== a.priority) return b.priority - a.priority;
@@ -114,7 +114,8 @@ export function explainUrl(dnrRules, index, url) {
   return {
     url,
     action: winner.action.type,
-    rule: index[winner.id]?.text,
-    matching: matching.map((rule) => index[rule.id]?.text),
+    priority: winner.priority,
+    rule: index[winner.id] ?? { id: winner.id, key: null, text: null, priority: 0 },
+    matching: matching.map((rule) => index[rule.id]),
   };
 }

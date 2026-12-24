@@ -60,17 +60,17 @@ const UNSUPPORTED_OPTIONS = {
 };
 
 export const REDIRECTS = {
-  noop: '/assets/noop.txt',
-  empty: '/assets/noop.txt',
-  nowrite: '/assets/noop.txt',
-  blob: '/assets/noop.txt',
-  noopmp3: '/assets/noop.txt',
-  noopjs: '/assets/noop.js',
-  abort: '/assets/noop.js',
-  nooptxt: '/assets/noop.txt',
-  noopcss: '/assets/noop.css',
-  nooppng: '/assets/noop.png',
-  'noop-140.png': '/assets/noop.png',
+  noop: 'assets/noop.txt',
+  empty: 'assets/noop.txt',
+  nowrite: 'assets/noop.txt',
+  blob: 'assets/noop.txt',
+  noopmp3: 'assets/noop.txt',
+  noopjs: 'assets/noop.js',
+  abort: 'assets/noop.js',
+  nooptxt: 'assets/noop.txt',
+  noopcss: 'assets/noop.css',
+  nooppng: 'assets/noop.png',
+  'noop-140.png': 'assets/noop.png',
 };
 
 const PROCEDURAL_TOKENS = [
@@ -154,7 +154,6 @@ function compileNetwork(pattern, optionText, base) {
 
   const includedTypes = [];
   const excludedTypes = new Set();
-  let sawTypeOption = false;
 
   for (const option of parseOptions(optionText)) {
     const { name, negated, value } = option;
@@ -172,13 +171,11 @@ function compileNetwork(pattern, optionText, base) {
       continue;
     }
     if (name === 'all' && !negated) {
-      sawTypeOption = true;
       includedTypes.length = 0;
       includedTypes.push(...ALL_RESOURCE_TYPES);
       continue;
     }
     if (Object.hasOwn(RESOURCE_TYPES, name)) {
-      sawTypeOption = true;
       const mapped = RESOURCE_TYPES[name];
       if (negated) excludedTypes.add(mapped);
       else if (!includedTypes.includes(mapped)) includedTypes.push(mapped);
@@ -234,12 +231,12 @@ function compileNetwork(pattern, optionText, base) {
   if (removeParams.length) {
     action = 'redirect';
     classification = 'unsafe';
-    priority = 500;
+    priority = 50;
     actionPayload = { type: 'redirect', redirect: { transform: { removeParams } } };
   } else if (redirect) {
     action = 'redirect';
     classification = 'unsafe';
-    priority = 500;
+    priority = 50;
     actionPayload = { type: 'redirect', redirect: { extensionPath: redirect } };
   } else if (classification === 'block' && base.exception) classification = 'exception';
 
@@ -254,7 +251,6 @@ function compileNetwork(pattern, optionText, base) {
     regex: Boolean(condition.regexFilter),
     unsupported,
     meta: base,
-    sawTypeOption,
   };
 }
 

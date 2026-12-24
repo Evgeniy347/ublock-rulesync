@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import { parseRules, splitFilterAndOptions, classifyCosmeticPattern } from '../engine/parse.js';
 import { applyBadfilters, toDnrRules, explainUrl } from '../engine/dnr.js';
 import { toCosmeticBundle, parseProcedural } from '../engine/css.js';
-import { filterToRegExp, hostMatches, resolveCosmetic } from '../engine/match.js';
+import { filterToRegExp, hostMatches, resolveCosmetic } from '../shared/match.js';
 import { compileSources } from '../engine/build.js';
+import { cosmeticForHost } from '../shared/payload.js';
 
 const network = (text) => parseRules(text).rules;
 
@@ -48,7 +49,7 @@ test('removeparam делает unsafe redirect с transform', () => {
 
 test('redirect=noopjs указывает на ресурс расширения', () => {
   const [rule] = network('||track.example/v.gif$redirect=noopjs');
-  assert.equal(rule.actionPayload.redirect.extensionPath, '/assets/noop.js');
+  assert.equal(rule.actionPayload.redirect.extensionPath, 'assets/noop.js');
 });
 
 test('badfilter снимает правило с тем же фильтром', () => {
@@ -228,4 +229,34 @@ test('лимит regex-правил попадает в problems', () => {
 test('учёт регистра в urlFilter применяется к матчеру', () => {
   assert.ok(!filterToRegExp('||Example.COM/AD', { caseSensitive: true }).test('https://example.com/ad'));
   assert.ok(filterToRegExp('||Example.COM/AD').test('https://example.com/ad'));
+});
+
+test('redirect и removeparam не перекрывают обычный блок', () => {
+  const { dnr, index } = toDnrRules(parseRules('*$removeparam=igshid\n||ads.example/ad.js\n||ads.example/tag.js$redirect=noopjs\n||ads.example/tag.js').rules);
+  assert.equal(explainUrl(dnr, index, 'https://ads.example/ad.js').action, 'block');
+  assert.equal(explainUrl(dnr, index, 'https://ads.example/tag.js').action, 'block');
+  assert.equal(explainUrl(dnr, index, 'https://other.example/page.js?igshid=abc').action, 'redirect');
+  assert.equal(explainUrl(dnr, index, 'https://other.example/page.js').action, 'no-rule');
+});
+
+test(':matches-path проверяется и на относительном пути страницы', () => {
+  const bundle = compileSources([{ name: 'c.txt', text: 'shop.test##.promo:matches-path(/catalog)\nshop.test##.footer:style(color: red)' }]);
+  const inCatalog = cosmeticForHost(bundle, 'shop.test', '/catalog?sort=price');
+  const inCart = cosmeticForHost(bundle, 'shop.test', 'https://shop.test/cart');
+  assert.deepEqual(inCatalog.jobs.map((job) => job.steps[0].arg), ['.promo', '.footer']);
+  assert.deepEqual(inCart.jobs.map((job) => job.steps[0].arg), ['.footer']);
+});
+
+test(':style чистит !important и сохраняет значения с двоеточием', () => {
+  const bundle = compileSources([{ name: 'c.txt', text: 'shop.test##.banner:style(background: url(http://x/i.png) !important; min-height: 0 !important)' }]);
+  const [job] = cosmeticForHost(bundle, 'shop.test', '/page').jobs;
+  assert.deepEqual(job.style, [['background', 'url(http://x/i.png)'], ['min-height', '0']]);
+});
+
+test('контекст запроса: тип ресурса и сторонность участвуют в матчинге', () => {
+  const { dnr, index } = toDnrRules(parseRules('||cnt.example^$script\n||mc.example^$third-party').rules);
+  assert.equal(explainUrl(dnr, index, 'https://cnt.example/a.js', { type: 'script' }).action, 'block');
+  assert.equal(explainUrl(dnr, index, 'https://cnt.example/a.gif', { type: 'image' }).action, 'no-rule');
+  assert.equal(explainUrl(dnr, index, 'https://mc.example/w', { type: 'image', documentHost: 'shop.mc.example' }).action, 'no-rule');
+  assert.equal(explainUrl(dnr, index, 'https://mc.example/w', { type: 'image', documentHost: 'other.test' }).action, 'block');
 });

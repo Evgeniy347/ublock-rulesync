@@ -9,8 +9,12 @@
     "serve": "node bin/ublk.js serve",
     "status": "node bin/ublk.js status",
     "capture": "node bin/ublk.js capture",
+    "lint": "node bin/ublk.js lint",
     "snap": "node bin/ublk.js snap",
-    "lint": "node bin/ublk.js lint"
+    "explain": "node bin/ublk.js explain",
+    "wait": "node bin/ublk.js wait",
+    "check": "node bin/ublk.js check",
+    "verify": "node --test && node bin/ublk.js build && node bin/ublk.js test && node bin/ublk.js lint"
   },
   "devDependencies": {
     "playwright-core": "1.66.1"

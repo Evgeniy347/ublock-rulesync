@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Ublock Rulesync",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Мгновенное применение правил из локального репозитория, отчёт о сработавших правилах и снапшот-проверки.",
   "minimum_chrome_version": "121",
   "permissions": [

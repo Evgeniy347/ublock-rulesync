@@ -1,4 +1,7 @@
 node_modules/
 dist/
 .tmp/
+out/
+*.zip
+*.zip.sha256
 npm-debug.log

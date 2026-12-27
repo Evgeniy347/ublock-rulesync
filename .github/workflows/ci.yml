@@ -1,0 +1,25 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: компилятор и сервер
+        run: node --test
+      - name: сборка бандла, extension/lib должен совпасть с shared/
+        run: |
+          npm run build
+          git diff --exit-code extension/lib
+      - name: правила против закоммиченных снапшотов
+        run: node bin/ublk.js lint

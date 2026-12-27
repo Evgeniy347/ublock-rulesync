@@ -1,0 +1,48 @@
+name: release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  extension:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: компилятор и сервер
+        run: node --test
+      - name: тег должен совпадать с версией в package.json и manifest.json
+        run: node bin/ublk.js verify-tag "$GITHUB_REF_NAME"
+      - name: сборка бандла и синхронных библиотек
+        run: npm run build
+      - name: пакет для Load unpacked
+        run: |
+          set -e
+          package="ublk-extension-$GITHUB_REF_NAME"
+          mkdir -p out/"$package"
+          cp -r extension/. out/"$package"/
+          cp README.md LICENSE out/"$package"/
+          cd out
+          zip -qr "$package.zip" "$package"
+          sha256sum "$package.zip" > "$package.zip.sha256"
+          ls -l
+      - name: публикация релиза
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            --verify-tag \
+            --latest \
+            --title "Ublock Rulesync $GITHUB_REF_NAME" \
+            --generate-notes \
+            "out/ublk-extension-$GITHUB_REF_NAME.zip" \
+            "out/ublk-extension-$GITHUB_REF_NAME.zip.sha256"

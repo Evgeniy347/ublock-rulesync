@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 import { existsSync } from 'node:fs';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { join } from 'node:path';
-import { build, compileSources, collectSources } from '../engine/build.js';
+import { join, relative } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { build, compileSources, collectSources, ROOT } from '../engine/build.js';
 import { explainUrl } from '../engine/dnr.js';
 import { resolveCosmetic } from '../shared/match.js';
 import { syncExtensionLib, checkExtensionLib } from '../tools/sync-extension.js';
@@ -49,6 +50,10 @@ async function main() {
       return cmdLint();
     case 'check':
       return cmdCheck();
+    case 'verify-tag':
+      return cmdVerifyTag(positional[0]);
+    case 'release':
+      return cmdRelease();
     default:
       return help();
   }
@@ -256,6 +261,86 @@ function ago(ms) {
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+async function readJson(path) {
+  return JSON.parse(await readFile(path, 'utf8'));
+}
+
+function versionedFiles() {
+  return [join(ROOT, 'package.json'), join(ROOT, 'extension', 'manifest.json')];
+}
+
+async function cmdVerifyTag(tag) {
+  if (!tag) throw new Error('ublk verify-tag v1.2.3');
+  const version = tag.replace(/^v/, '');
+  const files = versionedFiles();
+  const values = await Promise.all(files.map(async (file) => (await readJson(file)).version));
+  const bad = files.filter((file, index) => values[index] !== version);
+  if (bad.length) {
+    console.error(`тег ${tag} не совпадает с версиями:`);
+    for (const file of bad) console.error(`  ${file}: ${(await readJson(file)).version}`);
+    process.exit(1);
+  }
+  console.log(`тег ${tag} = версия в ${files.length} файлах`);
+}
+
+async function cmdRelease() {
+  const version = positional[0];
+  if (!/^\d+\.\d+\.\d+$/.test(version ?? '')) throw new Error('ublk release 0.1.0 [--dry] [--no-push]');
+  const tag = `v${version}`;
+  const branch = git('rev-parse', '--abbrev-ref', 'HEAD')[0];
+  if (git('tag', '-l', tag).length) throw new Error(`тег ${tag} уже существует`);
+
+  const files = versionedFiles();
+  const current = await Promise.all(files.map(async (file) => (await readJson(file)).version));
+  const diff = files.map((file, index) => `${relative(ROOT, file)}: ${current[index]} → ${version}`);
+  if (flags.dry) {
+    console.log(`dry-run ${tag} на ${branch}: ${diff.join(', ')}`);
+    console.log(flags.noPush ? 'без push' : `будет push origin ${branch} и ${tag}`);
+    return;
+  }
+
+  const status = git('status', '--porcelain');
+  const touched = files.map((file) => relative(ROOT, file).replaceAll('\\', '/'));
+  const foreign = status.filter((line) => !touched.some((file) => line.includes(file)));
+  if (foreign.length) throw new Error(`в дереве есть незакоммиченное — сначала коммить:\n  ${foreign.join('\n  ')}`);
+
+  for (const file of files) {
+    const json = await readJson(file);
+    json.version = version;
+    await writeFile(file, `${JSON.stringify(json, null, 2)}\n`, 'utf8');
+  }
+  console.log(diff.join('\n'));
+
+  await runVerify();
+  exec('git', ['add', ...touched]);
+  exec('git', ['commit', '-m', `release ${tag}`]);
+  exec('git', ['tag', '-a', tag, '-m', `Ublock Rulesync ${version}`]);
+  if (flags.noPush) return console.log(`${tag} создан локально, push не делался`);
+  exec('git', ['push', 'origin', branch]);
+  exec('git', ['push', 'origin', tag]);
+  console.log(`${tag} отправлен — Actions соберёт ublk-extension-${tag}.zip в релиз`);
+}
+
+async function runVerify() {
+  const steps = [['node', ['--test']], ['node', [join(ROOT, 'bin', 'ublk.js'), 'build']], ['node', [join(ROOT, 'bin', 'ublk.js'), 'test']], ['node', [join(ROOT, 'bin', 'ublk.js'), 'lint']]];
+  for (const [command, args] of steps) {
+    const output = exec(command, args, { capture: true });
+    console.log(`$ ${command} ${args.join(' ')}\n${output.trimEnd()}`);
+  }
+}
+
+function git(...args) {
+  return exec('git', args, { capture: true }).split('\n').filter(Boolean);
+}
+
+function exec(command, args, { capture = false } = {}) {
+  const result = spawnSync(command, args, { cwd: ROOT, encoding: 'utf8' });
+  if (result.status !== 0) {
+    throw new Error(`${command} ${args.join(' ')} → ${result.status}: ${(result.stderr || result.stdout || '').trim()}`);
+  }
+  return capture ? result.stdout : (result.stdout || '').trim();
+}
+
 function help() {
   console.log(`ublk — компилятор и хот-релоад правил
 
@@ -270,6 +355,8 @@ function help() {
   test  [slug|--all]    сравнить с снапшотами: регресс правил, переблокировка, провалившиеся сети
   lint                  мёртвые/дубликаты/перекрытые более общими правила
   check                 синхронность extension/lib с shared/
+  release <версия>      версия в package.json+manifest, коммит, аннотированный тег, push (--dry, --no-push)
+  verify-tag <тег>      сверка тега с версиями (используется в CI)
 
 поток: capture → test (красный) → правка rules/ → test (зелёный) → serve + wait → браузер обновился сам`)
 }

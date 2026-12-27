@@ -77,6 +77,21 @@ CDP на 9222 отвечает 403 без `--remote-allow-origins`, `externally_
 Popup показывает версию бандла, число DNR/CSS-правил, очередь сработавших правил и ошибки;
 кнопки — пересобрать, список сработавших на текущей вкладке, объяснить URL.
 
+## Релиз
+
+Готовый пакет — [Releases](https://github.com/Evgeniy347/ublock-rulesync/releases/latest):
+`ublk-extension-vX.Y.Z.zip` + `.sha256`, внутри `extension/` с собранным бандлом —
+распаковать и указать папку в Load unpacked, репозиторий клонировать не нужно.
+
+Выпуск привязан к git-тегу: [release.yml](.github/workflows/release.yml) собирается только
+на тег `vX.Y.Z` и сверяет его с `package.json` и `extension/manifest.json` (`verify-tag`),
+поэтому разошлись версии — сборка падает. Один шаг, сам поднимающий версию в этих двух файлах:
+
+    npm run release -- 0.1.1   # verify → коммит → annotated-тег → push → Actions опубликует релиз
+
+Свои правила при этом менять не обязательно: `rules/` — текстовые файлы, их правит сам
+пользователь и пересобирает `npm run build`, а `serve` доставляет в браузер без перезапуска.
+
 ## Границы
 
 DNR не умеет scriptlets, `:has-text()`, `:xpath()`, `$replace`, `$header`, `$cname`, `$docdomain`.

@@ -1,20 +1,27 @@
 {
-  "name": "ublock-rules",
+  "name": "ublock-rulesync",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
+  "license": "MIT",
+  "description": "Личные правила блокировки с снапшот-тестами и горячим применением в Chrome",
+  "repository": { "type": "git", "url": "git+https://github.com/Evgeniy347/ublock-rulesync.git" },
+  "homepage": "https://github.com/Evgeniy347/ublock-rulesync#readme",
   "engines": { "node": ">=22" },
+  "bin": { "ublk": "bin/ublk.js" },
   "scripts": {
     "test": "node --test",
     "build": "node bin/ublk.js build",
     "serve": "node bin/ublk.js serve",
     "status": "node bin/ublk.js status",
     "capture": "node bin/ublk.js capture",
-    "lint": "node bin/ublk.js lint",
     "snap": "node bin/ublk.js snap",
     "explain": "node bin/ublk.js explain",
     "wait": "node bin/ublk.js wait",
+    "lint": "node bin/ublk.js lint",
     "check": "node bin/ublk.js check",
-    "verify": "node --test && node bin/ublk.js build && node bin/ublk.js test && node bin/ublk.js lint"
+    "verify": "node --test && node bin/ublk.js build && node bin/ublk.js test && node bin/ublk.js lint",
+    "release": "node bin/ublk.js release"
   },
   "devDependencies": {
     "playwright-core": "1.66.1"

@@ -20,6 +20,26 @@ export async function syncExtensionLib() {
   return stamp;
 }
 
+// Свежесобранный бандл кладётся рядом с расширением, чтобы Load unpacked / zip из релиза
+// показывали правила до первого ответа сервера.
+export async function syncExtensionBundle(bundle, target = join(ROOT, 'extension', 'bundle.json')) {
+  await mkdir(join(target, '..'), { recursive: true });
+  await cp(bundle.outFile, target);
+  return bundle.version;
+}
+
+export async function checkExtensionSeed() {
+  try {
+    const [seed, built] = await Promise.all([
+      readFile(join(ROOT, 'extension', 'bundle.json')),
+      readFile(join(ROOT, 'dist', 'bundle.json')),
+    ]);
+    return { ok: seed.equals(built) };
+  } catch {
+    return { ok: false };
+  }
+}
+
 export async function checkExtensionLib() {
   const stampPath = join(ROOT, 'extension', 'lib', '.stamp');
   const hash = createHash('sha256');

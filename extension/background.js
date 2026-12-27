@@ -221,11 +221,23 @@ chrome.runtime.onMessage.addListener((request, sender, respond) => {
   }
 });
 
+async function seedBundle() {
+  try {
+    const response = await fetch(chrome.runtime.getURL('bundle.json'), { cache: 'no-store' });
+    return response.ok ? await response.json() : null;
+  } catch {
+    return null;
+  }
+}
+
 async function bootstrap() {
   const stored = await chrome.storage.local.get(['bundle', 'applied']);
   if (stored.bundle) {
     bundle = stored.bundle;
     await refreshBadge();
+  } else {
+    const seed = await seedBundle();
+    if (seed) await applyBundle(seed);
   }
   await syncLoop();
 }

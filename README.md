@@ -69,19 +69,23 @@ CDP на 9222 отвечает 403 без `--remote-allow-origins`, `externally_
 ## Установка и запуск
 
     npm install                # только playwright-core, браузер скачивать не нужно
-    npm run build              # rules/ → dist/bundle.json, shared/ → extension/lib/
+    npm run build              # rules/ → dist/bundle.json + extension/bundle.json, shared/ → extension/lib/
     npm run serve              # http://127.0.0.1:8788
     # chrome://extensions → Developer mode → Load unpacked → выбрать extension/
     node bin/ublk.js status    # расширение должно подтвердить версию бандла
 
 Popup показывает версию бандла, число DNR/CSS-правил, очередь сработавших правил и ошибки;
 кнопки — пересобрать, список сработавших на текущей вкладке, объяснить URL.
+Сервер не обязан быть запущен: `extension/bundle.json` — снимок правил на момент сборки,
+расширение стартует с него и только потом ждёт обновлений от `serve`.
 
 ## Релиз
 
 Готовый пакет — [Releases](https://github.com/Evgeniy347/ublock-rulesync/releases/latest):
-`ublk-extension-vX.Y.Z.zip` + `.sha256`, внутри `extension/` с собранным бандлом —
-распаковать и указать папку в Load unpacked, репозиторий клонировать не нужно.
+`ublk-extension-vX.Y.Z.zip` + `.sha256`. Внутри — `extension/` с собранным `bundle.json`
+и `lib/`, то есть правила уже в расширении: распаковать, указать папку в Load unpacked,
+репозиторий клонировать не нужно. Горячее обновление требует только `npm run serve` на машине
+с репозиторием, иначе расширение живёт на правилах из пакета.
 
 Выпуск привязан к git-тегу: [release.yml](.github/workflows/release.yml) собирается только
 на тег `vX.Y.Z` и сверяет его с `package.json` и `extension/manifest.json` (`verify-tag`),
@@ -89,8 +93,8 @@ Popup показывает версию бандла, число DNR/CSS-пра�
 
     npm run release -- 0.1.1   # verify → коммит → annotated-тег → push → Actions опубликует релиз
 
-Свои правила при этом менять не обязательно: `rules/` — текстовые файлы, их правит сам
-пользователь и пересобирает `npm run build`, а `serve` доставляет в браузер без перезапуска.
+Свои правила — текстовые файлы в `rules/`: после их правки достаточно `npm run build`,
+а `serve` сам доставит новый бандл в браузер без его перезапуска.
 
 ## Границы
 

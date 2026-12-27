@@ -2,6 +2,7 @@ node_modules/
 dist/
 .tmp/
 out/
+extension/bundle.json
 *.zip
 *.zip.sha256
 npm-debug.log

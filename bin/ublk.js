@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process';
 import { build, compileSources, collectSources, ROOT } from '../engine/build.js';
 import { explainUrl } from '../engine/dnr.js';
 import { resolveCosmetic } from '../shared/match.js';
-import { syncExtensionLib, checkExtensionLib } from '../tools/sync-extension.js';
+import { syncExtensionLib, syncExtensionBundle, checkExtensionLib, checkExtensionSeed } from '../tools/sync-extension.js';
 import { createRuleServer } from '../server/index.js';
 import { captureSite } from '../tools/capture.js';
 import { lintRules, formatLint } from '../tools/lint.js';
@@ -64,7 +64,8 @@ async function cmdBuild() {
   const bundle = await build({ strict: !flags.lax });
   const { counts, unsupported, invalid, errors, dropped } = bundle.report;
   console.log(`bundle ${bundle.version} → ${bundle.outFile}`);
-  console.log(`dnr ${counts.networkApplied} (unsafe ${counts.unsafe ?? 0}, regex ${counts.regex ?? 0}) · css ${counts.hide}+${counts.proc}+${counts.style} · hosts ${counts.hosts} · lib ${stamp}`);
+  const seed = await syncExtensionBundle(bundle);
+  console.log(`dnr ${counts.networkApplied} (unsafe ${counts.unsafe ?? 0}, regex ${counts.regex ?? 0}) · css ${counts.hide}+${counts.proc}+${counts.style} · hosts ${counts.hosts} · lib ${stamp} · seed ${seed}`);
   for (const list of [unsupported, invalid, errors, dropped]) {
     for (const item of list) console.warn(`  ! ${item.key ?? item.rule?.meta?.key ?? ''} ${item.text ?? ''} ${item.reason ?? item.items?.map((i) => i.option).join(', ') ?? item.removedBy ?? ''}`.trimEnd());
   }
@@ -236,8 +237,10 @@ async function cmdLint() {
 
 async function cmdCheck() {
   const sync = await checkExtensionLib();
+  const seed = await checkExtensionSeed();
   console.log(sync.ok ? `extension/lib синхронен (${sync.expected})` : `extension/lib устарел: ${sync.missing ?? 'нужен npm run build'}`);
-  process.exitCode = sync.ok ? 0 : 1;
+  console.log(seed.ok ? 'extension/bundle.json = dist/bundle.json' : 'extension/bundle.json устарел: нужен npm run build');
+  process.exitCode = sync.ok && seed.ok ? 0 : 1;
 }
 
 async function buildLocal() {

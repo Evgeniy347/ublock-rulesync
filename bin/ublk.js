@@ -313,7 +313,8 @@ async function cmdRelease() {
 
   await runVerify();
   exec('git', ['add', ...touched]);
-  exec('git', ['commit', '-m', `release ${tag}`]);
+  if (git('diff', '--cached', '--name-only').length) exec('git', ['commit', '-m', `release ${tag}`]);
+  else console.log(`версия ${version} уже записана — коммит не нужен`);
   exec('git', ['tag', '-a', tag, '-m', `Ublock Rulesync ${version}`]);
   if (flags.noPush) return console.log(`${tag} создан локально, push не делался`);
   exec('git', ['push', 'origin', branch]);

@@ -238,8 +238,9 @@ async function cmdLint() {
 async function cmdCheck() {
   const sync = await checkExtensionLib();
   const seed = await checkExtensionSeed();
+  const version = seed.ok ? (JSON.parse(await readFile(join(ROOT, 'dist', 'bundle.json'), 'utf8')).version) : null;
   console.log(sync.ok ? `extension/lib синхронен (${sync.expected})` : `extension/lib устарел: ${sync.missing ?? 'нужен npm run build'}`);
-  console.log(seed.ok ? 'extension/bundle.json = dist/bundle.json' : 'extension/bundle.json устарел: нужен npm run build');
+  console.log(seed.ok ? `extension/bundle.json — бандл ${version}` : 'extension/bundle.json устарел: нужен npm run build');
   process.exitCode = sync.ok && seed.ok ? 0 : 1;
 }
 

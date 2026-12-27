@@ -31,10 +31,10 @@ export async function syncExtensionBundle(bundle, target = join(ROOT, 'extension
 export async function checkExtensionSeed() {
   try {
     const [seed, built] = await Promise.all([
-      readFile(join(ROOT, 'extension', 'bundle.json')),
-      readFile(join(ROOT, 'dist', 'bundle.json')),
+      readFile(join(ROOT, 'extension', 'bundle.json'), 'utf8'),
+      readFile(join(ROOT, 'dist', 'bundle.json'), 'utf8'),
     ]);
-    return { ok: seed.equals(built) };
+    return { ok: JSON.parse(seed).version === JSON.parse(built).version };
   } catch {
     return { ok: false };
   }

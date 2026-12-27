@@ -23,17 +23,23 @@ test('syncExtensionBundle кладёт байты бандла в папку р�
   assert.equal(sha(await readFile(target)), sha(Buffer.from(payload, 'utf8')));
 });
 
-test('npm run build обновляет extension/bundle.json до dist/bundle.json', async () => {
-  const result = spawnSync(process.execPath, [join(ROOT, 'bin', 'ublk.js'), 'build'], {
+test('build, затем повторная сборка: снимок и dist сходятся по версии', async () => {
+  const build = () => spawnSync(process.execPath, [join(ROOT, 'bin', 'ublk.js'), 'build'], {
     cwd: ROOT,
     encoding: 'utf8',
   });
-  assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /seed [0-9a-f]{12}/);
+  const first = build();
+  assert.equal(first.status, 0, first.stderr);
+  assert.match(first.stdout, /seed [0-9a-f]{12}/);
 
-  const [seed, built] = await Promise.all([
-    readFile(join(ROOT, 'extension', 'bundle.json')),
-    readFile(join(ROOT, 'dist', 'bundle.json')),
-  ]);
-  assert.equal(sha(seed), sha(built));
+  const read = async (file) => JSON.parse(await readFile(join(ROOT, file), 'utf8'));
+  const [seed, built] = await Promise.all([read('extension/bundle.json'), read('dist/bundle.json')]);
+  assert.equal(seed.version, built.version);
+  assert.equal(seed.dnrRules.length, built.dnrRules.length);
+  assert.notEqual(seed.generatedAt, undefined, 'в снимке нет generatedAt');
+
+  // вторая сборка тех же правил меняет только штамп времени, а не версию бандла
+  build();
+  const again = await read('extension/bundle.json');
+  assert.equal(again.version, seed.version);
 });

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, writeFile, rm } from 'node:fs/promises';
+import { mkdtemp, writeFile, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createRuleServer } from '../server/index.js';
@@ -33,6 +33,9 @@ test('сервер отдаёт бандл и умеет long-poll на изме
     const next = await waiting;
     assert.notEqual(next.version, first.version);
     assert.ok(next.dnrRules.length >= 2);
+
+    const written = JSON.parse(await readFile(join(dir, 'bundle.json'), 'utf8'));
+    assert.equal(written.version, next.version, 'сервер пишет бандл не рядом со своими правилами');
   });
 });
 

@@ -30,11 +30,13 @@ test('build, затем повторная сборка: снимок и dist с
   });
   const first = build();
   assert.equal(first.status, 0, first.stderr);
-  assert.match(first.stdout, /seed [0-9a-f]{12}/);
+  const [bundleVersion, seedVersion] = [...first.stdout.matchAll(/(?:bundle|seed) ([0-9a-f]{12})/g)].map((m) => m[1]);
+  assert.ok(bundleVersion && bundleVersion === seedVersion, `в выводе нет версии снимка: ${first.stdout}`);
 
   const read = async (file) => JSON.parse(await readFile(join(ROOT, file), 'utf8'));
   const [seed, built] = await Promise.all([read('extension/bundle.json'), read('dist/bundle.json')]);
-  assert.equal(seed.version, built.version);
+  assert.equal(seed.version, bundleVersion);
+  assert.equal(built.version, bundleVersion);
   assert.equal(seed.dnrRules.length, built.dnrRules.length);
   assert.notEqual(seed.generatedAt, undefined, 'в снимке нет generatedAt');
 

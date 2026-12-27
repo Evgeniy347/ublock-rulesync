@@ -33,7 +33,9 @@ function readBody(req) {
   });
 }
 
-export function createRuleServer({ port = 8788, strict = true, rulesDir = join(ROOT, 'rules'), log = console } = {}) {
+export function createRuleServer({ port = 8788, strict = true, rulesDir = join(ROOT, 'rules'), outFile, log = console } = {}) {
+  const defaultRules = rulesDir === join(ROOT, 'rules');
+  const bundlePath = outFile ?? (defaultRules ? join(ROOT, 'dist', 'bundle.json') : join(rulesDir, 'bundle.json'));
   let bundle = null;
   let waiters = [];
   let acks = new Map();
@@ -41,7 +43,7 @@ export function createRuleServer({ port = 8788, strict = true, rulesDir = join(R
   let rebuilds = 0;
 
   async function rebuild(reason) {
-    bundle = await build({ rulesDir, strict });
+    bundle = await build({ rulesDir, outFile: bundlePath, strict });
     rebuilds += 1;
     log.log(`[rules] сборка ${bundle.version} — ${reason}`);
     for (const problem of bundle.report.unsupported) {

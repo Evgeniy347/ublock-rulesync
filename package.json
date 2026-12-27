@@ -5,10 +5,17 @@
   "type": "module",
   "license": "MIT",
   "description": "Личные правила блокировки с снапшот-тестами и горячим применением в Chrome",
-  "repository": { "type": "git", "url": "git+https://github.com/Evgeniy347/ublock-rulesync.git" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Evgeniy347/ublock-rulesync.git"
+  },
   "homepage": "https://github.com/Evgeniy347/ublock-rulesync#readme",
-  "engines": { "node": ">=22" },
-  "bin": { "ublk": "bin/ublk.js" },
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "ublk": "bin/ublk.js"
+  },
   "scripts": {
     "test": "node --test",
     "build": "node bin/ublk.js build",
